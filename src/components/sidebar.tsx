@@ -73,7 +73,7 @@ export const SidebarElement = (user: TRPCContext | null) => {
 
                             <Item link={"/profile"} icon={<User />} text={"Profile"} />
                             <Item link={"/settings"} icon={<Settings />} text={"Settings"} />
-                            <CreatePostDialog categoryId={""} />
+                            <CreatePostDialog />
                         </> }
 
                     </SidebarMenu>

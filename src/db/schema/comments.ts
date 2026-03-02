@@ -1,14 +1,19 @@
-import {pgTable, text, timestamp, uuid} from "drizzle-orm/pg-core";
-import { posts } from "./posts";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { posts } from "@/db/schema/posts";
+import { users } from "@/db/schema/auth";
 
 export const comments = pgTable("comments", {
     id: text("id").primaryKey(),
+
     postId: text("post_id")
         .notNull()
         .references(() => posts.id, { onDelete: "cascade" }),
 
-    title: text("title").notNull(),
-    body: text("body").notNull(),
+    authorId: text("author_id")
+        .notNull()
+        .references(() => users.id, { onDelete: "cascade" }),
 
-    createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
-})
+    content: text("content").notNull(),
+
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+});

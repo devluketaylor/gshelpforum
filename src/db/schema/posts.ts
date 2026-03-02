@@ -1,6 +1,6 @@
-import {pgTable, text, timestamp, uuid} from "drizzle-orm/pg-core";
-import {categories} from "@/db/schema/categories";
-import {users} from "@/db/schema/auth";
+import { pgTable, text, timestamp } from "drizzle-orm/pg-core";
+import { categories } from "@/db/schema/categories";
+import { users } from "@/db/schema/auth";
 
 export const posts = pgTable("posts", {
     id: text("id").primaryKey(),
@@ -14,8 +14,12 @@ export const posts = pgTable("posts", {
         .references(() => users.id, { onDelete: "cascade" }),
 
     title: text("title").notNull(),
+
     content: text("content").notNull(),
 
     createdAt: timestamp("created_at").defaultNow().notNull(),
-    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at")
+        .defaultNow()
+        .notNull()
+        .$onUpdate(() => new Date()),
 });
