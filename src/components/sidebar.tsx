@@ -7,13 +7,21 @@ import {
     SidebarSeparator
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
-import {cloneElement, JSX} from "react";
+import {cloneElement, JSX, useEffect, useState} from "react";
 import {LogIn, Settings, User, UserPlus} from "lucide-react";
 import {TRPCContext} from "@/server/trpc";
+import { CreatePostDialog} from "@/components/dialogs/create-post";
+import {authClient} from "@/lib/auth-client";
 
 export const SidebarElement = (user: TRPCContext | null) => {
     const { data, isLoading, error } = trpc.categories.list.useQuery();
-
+    const [user2, setUser] = useState<TRPCContext | null>()
+    useEffect(() => {
+            authClient.getSession().then((res) => {
+                setUser(res.data);
+                console.log(res)
+            });
+    }, [user]);
     return (
         <Sidebar className="relative">
             <SidebarContent className="p-2">
@@ -37,7 +45,7 @@ export const SidebarElement = (user: TRPCContext | null) => {
                         <SidebarMenu>
                             {(data ?? []).map((c) => (
                                 <SidebarMenuItem key={c.id}>
-                                    <Link href={c.slug} className={"flex items-center gap-4 hover:bg-accent px-3 py-2 text-sm transition-all rounded-md"}>
+                                    <Link href={`/categories/${c.slug}`} className={"flex items-center gap-4 hover:bg-accent px-3 py-2 text-sm transition-all rounded-md"}>
                                         <span className={"font-person text-sm"}>#</span><p>{c.name}</p>
                                     </Link>
                                 </SidebarMenuItem>
@@ -56,14 +64,18 @@ export const SidebarElement = (user: TRPCContext | null) => {
                     <SidebarMenu>
                         <SidebarTitle title={"Navigation"} />
 
-                        { user ? (
-                            null
+                        {user2 === null ? (
+                            <>
+                                <Item link={"/auth/login"} icon={<LogIn />} text={"Login"} />
+                                <Item link={"/auth/signup"} icon={<UserPlus />} text={"Signup"} />
+                                </>
                             ) : <>
-                            <Item link={"/"} icon={<UserPlus />} text={"Signup"} />
-                            <Item link={"/"} icon={<LogIn />} text={"Login"} />
+
+                            <Item link={"/profile"} icon={<User />} text={"Profile"} />
+                            <Item link={"/settings"} icon={<Settings />} text={"Settings"} />
+                            <CreatePostDialog categoryId={""} />
                         </> }
-                        <Item link={"/profile"} icon={<User />} text={"Profile"} />
-                        <Item link={"/settings"} icon={<Settings />} text={"Settings"} />
+
                     </SidebarMenu>
                 </SidebarGroup>
             </SidebarContent>

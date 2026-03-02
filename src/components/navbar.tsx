@@ -22,7 +22,7 @@ export const Navbar = ({ user }: { user: TRPCContext | null }) => {
     console.log(user);
     return (
         <nav className={"px-5 py-3 border-b border-border flex items-center justify-between"}>
-            <Link href={"/"}><span className={"font-person bg-linear-to-tr from-primary to-blue-500 text-transparent bg-clip-text"}>GSPlus</span> Forum</Link>
+            <Link href={"/"}><span className={"font-person bg-linear-to-tr from-primary to-blue-500 text-transparent bg-clip-text"}>GS</span> Discourse</Link>
 
             { user ? (
                 <div>

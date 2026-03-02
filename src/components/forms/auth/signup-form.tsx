@@ -51,7 +51,7 @@ export const SignupForm = () => {
         <div>
             <Form {...form}>
                 <form onSubmit={form.handleSubmit(onSubmit)} className={"space-y-4"}>
-                    <AvatarPicker />
+                    {/*<AvatarPicker />*/}
                     <FormField
                         control={form.control}
                         name="name"
